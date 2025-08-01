@@ -1,6 +1,6 @@
 const http = require("http");
 const fs = require("fs");
-const path = require("path");
+// const path = require("path");
 
 const PORT = 3000;
 
@@ -9,28 +9,27 @@ const server = http.createServer((req, res) => {
 
   switch (req.url) {
     case "/":
-      filePath = path.join(__dirname + "/home.html");
+      filePath = __dirname + "/home.html";
       break;
     case "/about":
-      filePath = path.join(__dirname + "/about.html");
+      filePath = __dirname + "/about.html";
       break;
     case "/contact":
-      filePath = path.join(__dirname + "/contact.html");
+      filePath = __dirname + "/contact.html";
       break;
     default:
-      filePath = path.join(__dirname + "/404.html")
+      filePath = __dirname + "/404.html";
       break;
   }
 
-  if (filePath) {
-    const fileBuff = fs.readFileSync(filePath);
-    const fileStr = fileBuff.toString();
+  if (!filePath) return;
+  const fileBuff = fs.readFileSync(filePath);
+  const fileStr = fileBuff.toString();
 
-    res.write(fileStr);
-    res.end();
-  }
+  res.write(fileStr);
+  res.end();
 });
 
 server.listen(PORT, () => {
-  console.log(`Server is listening on port ${PORT}`)
-})
+  console.log(`Server is listening on port ${PORT}`);
+});
