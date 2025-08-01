@@ -24,10 +24,7 @@ const server = http.createServer((req, res) => {
 
   if (!filePath) return;
   const fileBuff = fs.readFileSync(filePath);
-  const fileStr = fileBuff.toString();
-
-  res.write(fileStr);
-  res.end();
+  res.end(fileBuff, "utf-8");
 });
 
 server.listen(PORT, () => {
